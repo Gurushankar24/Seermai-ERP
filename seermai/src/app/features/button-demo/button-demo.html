@@ -1,0 +1,82 @@
+<div class="demo-container">
+  <div class="demo-card">
+    <h2 class="demo-title">சீர்மை | Buttons</h2>
+    <p class="demo-subtitle">Quiet Authority Enterprise Design Tokens</p>
+
+    <!-- Section 1: Submit / Login Button (Interactive) -->
+    <div class="demo-section">
+      <span class="section-label">Interactive Login Submit Button</span>
+      <button 
+        class="btn btn-primary" 
+        (click)="triggerLoginDemo()"
+        [disabled]="isLoggingIn || isSuccess"
+      >
+        @if (isLoggingIn) {
+          <div class="spinner"></div>
+          <span>Authenticating...</span>
+        } @else if (isSuccess) {
+          <span class="success-icon">✓</span>
+          <span>Access Granted</span>
+        } @else {
+          <span>Sign In</span>
+        }
+      </button>
+      <p style="font-size: 0.75rem; color: var(--muted-green); text-align: center; margin-top: -0.25rem;">
+        Click the button to simulate a live secure login flow with inline spinner + toast notifications!
+      </p>
+    </div>
+
+    <!-- Section 2: Reusable Button Variants -->
+    <div class="demo-section">
+      <span class="section-label">Button Styles</span>
+      
+      <!-- Primary -->
+      <button class="btn btn-primary">Primary (Ink Teal)</button>
+
+      <!-- Secondary -->
+      <button class="btn btn-secondary">Secondary (Outline Paper)</button>
+
+      <!-- Accent -->
+      <button class="btn btn-accent">Accent (Solid Brass)</button>
+    </div>
+
+    <!-- Section 3: Dual Action Examples -->
+    <div class="demo-section">
+      <span class="section-label">Dual Actions Layout</span>
+      <div class="row-actions">
+        <button class="btn btn-secondary">Cancel</button>
+        <button class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+
+    <!-- Section 4: Toast Demonstration Controls -->
+    <div class="demo-section">
+      <span class="section-label">Interactive Toast Notifications</span>
+      
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <button class="btn btn-secondary" (click)="showSuccessToast()" style="justify-content: flex-start; padding-left: 1.5rem;">
+          <span class="material-symbols-outlined" style="color: #2E6F40; margin-right: 0.75rem;">check_circle</span>
+          <span>Trigger Success Toast</span>
+        </button>
+
+        <button class="btn btn-secondary" (click)="showErrorToast()" style="justify-content: flex-start; padding-left: 1.5rem;">
+          <span class="material-symbols-outlined" style="color: #ba1a1a; margin-right: 0.75rem;">error</span>
+          <span>Trigger Error Toast</span>
+        </button>
+
+        <button class="btn btn-secondary" (click)="showWarningToast()" style="justify-content: flex-start; padding-left: 1.5rem;">
+          <span class="material-symbols-outlined" style="color: var(--accent-brass); margin-right: 0.75rem;">warning</span>
+          <span>Trigger Warning Toast</span>
+        </button>
+
+        <button class="btn btn-secondary" (click)="showInfoToast()" style="justify-content: flex-start; padding-left: 1.5rem;">
+          <span class="material-symbols-outlined" style="color: #294d47; margin-right: 0.75rem;">info</span>
+          <span>Trigger Info Toast</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Render the toast alerts overlay container -->
+<app-toast></app-toast>

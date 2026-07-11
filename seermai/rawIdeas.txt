@@ -1,0 +1,408 @@
+Userrole= manager,employee , supervisor
+
+
+
+login -
+
+username , password
+
+dashboard -
+
+for manager, no of hours employee worked and pie chart to see the result much easier and who outputted the least but idk about ouput but who logged off the least idk about that too
+ 
+
+Employee - 
+  login time , logout time for each employee ,list of the all employee under the manager
+
+Department-
+  shows the all the department and if they click the department shows the employee belows them 
+
+Leave
+  manager can see like accept or reject the leave proposal when under the employee post a leave for a manager
+
+attendance:
+   so like everyrole need to put a attendance but idk how we like give a button or something or a qr code cause other may also cheat like give colleague the account password to put the attendance
+
+payroll-
+  the total salary they got after the leave deduction and I think some company may give some days free leave a month I think that can also be added in there for the manager role 
+
+settings:
+  so this component also called as metadata simply or idk what to do here tbh
+
+
+
+
+we need to give the login and logout time for the employee I think the login need to be non cheatable logout time is easy like we don't want to worry about 
+
+
+so  we need to show particular extra modules like who to add like only supervisor need to add the employee to their respective manager so we need to limit that and yaa 
+
+
+
+
+
+
+things to remember-
+
+toastr upgraded to behavioural subject,
+design cards , no user messages in shared way 
+
+scss use 
+
+think if the item or service id for throught out the app 
+
+
+chat gpt response
+
+😂 Welcome to software engineering.
+
+This is exactly why juniors think
+
+> "I'll build an ERP in a month."
+
+and then after one login page they're like
+
+> "What the fuck is an interceptor? What's a BehaviorSubject? Why does this need a service?"
+
+You're not stupid. **ERPs are genuinely hard** because they touch almost every Angular concept.
+
+---
+
+# Here's what I want you to do.
+
+## **STOP trying to build the perfect architecture.**
+
+Instead, make a file called
+
+```text
+Architecture Improvements.md
+```
+
+Whenever we say
+
+> "This could be improved later"
+
+Write it there.
+
+Don't implement it.
+
+---
+
+# 📌 Seermai v2 Architecture Improvements
+
+## Authentication
+
+* [ ] Replace fake login with real API
+* [ ] JWT Authentication
+* [ ] Refresh Token
+* [ ] HTTP Interceptor
+* [ ] Auth Guard
+* [ ] Role Guard (Manager / Employee / Supervisor)
+* [ ] Session Expiration
+* [ ] Remember Me functionality
+
+---
+
+## Toast
+
+Current
+
+```ts
+toast.show(...)
+```
+
+Later
+
+* [ ] BehaviorSubject
+* [ ] Queue System
+* [ ] Progress Bar
+* [ ] Stack multiple toasts
+* [ ] Position (Top Right / Bottom Right)
+* [ ] Maximum visible toast count
+* [ ] Swipe to dismiss
+
+---
+
+## Design System
+
+* [ ] Input Component
+* [ ] Spinner
+* [ ] Empty State
+* [ ] Dialog Component
+* [ ] Table Styles
+* [ ] Badge Component
+* [ ] Theme switching (optional)
+
+---
+
+## Dashboard
+
+Current
+
+Fake Data
+
+Later
+
+* [ ] Real analytics
+* [ ] Live charts
+* [ ] Export PDF
+* [ ] Export Excel
+* [ ] Filters
+* [ ] Date range picker
+
+---
+
+## Employee Module
+
+Current
+
+Static array
+
+Later
+
+* [ ] Backend API
+* [ ] Pagination
+* [ ] Server-side search
+* [ ] Sorting
+* [ ] Bulk delete
+* [ ] Import Excel
+* [ ] Export Excel
+
+---
+
+## Attendance
+
+Current
+
+Button click
+
+Later
+
+* [ ] QR Attendance
+* [ ] Geo Location
+* [ ] Shift Timing
+* [ ] Late Arrival
+* [ ] Overtime
+* [ ] Calendar View
+
+---
+
+## Leave
+
+Current
+
+Simple request
+
+Later
+
+* [ ] Multi-level approval
+* [ ] Half-day leave
+* [ ] Leave balance calculation
+* [ ] Holiday Calendar
+
+---
+
+## Payroll
+
+Current
+
+Simple calculation
+
+Later
+
+* [ ] Tax
+* [ ] Bonus
+* [ ] Deductions
+* [ ] Salary Slip PDF
+
+---
+
+## Performance
+
+* [ ] Lazy Loading
+* [ ] Route Preloading
+* [ ] OnPush
+* [ ] Signals
+* [ ] Virtual Scroll
+* [ ] TrackBy
+* [ ] Image Optimization
+
+---
+
+## Developer Experience
+
+* [ ] Environment configuration
+* [ ] Logging Service
+* [ ] Error Handler
+* [ ] Loader Interceptor
+* [ ] API Service
+* [ ] Unit Tests
+
+---
+
+# Now here's something important.
+
+There are **two different kinds of improvements**.
+
+## Category A (Must Have)
+
+These make the ERP work.
+
+Examples
+
+```
+Login
+
+Employee CRUD
+
+Attendance
+
+Leave
+
+Payroll
+
+Dashboard
+```
+
+Without these...
+
+No ERP.
+
+---
+
+## Category B (Senior Improvements)
+
+These make developers happy.
+
+```
+BehaviorSubject
+
+Interceptors
+
+Custom Loader
+
+Reusable Dialog
+
+Toast Queue
+
+Theme System
+
+Skeleton Loading
+```
+
+These are amazing...
+
+**after Version 1 works.**
+
+---
+
+# This is how I'd build Seermai
+
+### Version 1
+
+```
+Login
+
+Dashboard
+
+Employee
+
+Department
+
+Attendance
+
+Leave
+
+Payroll
+```
+
+Finish it.
+
+---
+
+### Version 2
+
+```
+Toast Queue
+
+BehaviorSubject
+
+Signals
+
+Interceptors
+
+Custom Dialog
+
+Reusable Table
+
+Performance
+```
+
+---
+
+### Version 3
+
+```
+Backend
+
+JWT
+
+WebSockets
+
+Notifications
+
+Reports
+
+Charts
+
+Export
+```
+
+---
+
+# Here's something I learned after years of building software
+
+The best developers don't know everything before they start.
+
+They build something like this:
+
+```
+Version 1
+
+↓
+
+Find problems
+
+↓
+
+Refactor
+
+↓
+
+Version 2
+
+↓
+
+Find problems
+
+↓
+
+Version 3
+```
+
+That's how software grows.
+
+---
+
+## I think we should make one rule for Seermai
+
+> **If something works, we don't refactor it immediately. We add it to the Architecture Improvements list and keep building.**
+
+That rule alone will stop us from spending three days perfecting the toast service while the Employee module doesn't even exist.
+
+And one last thing: **don't worry that your head is spinning.** Two weeks ago we were talking about Reactive Forms. Today you're asking whether a toast should use a service or a `BehaviorSubject`. That means you're already thinking about architecture. You don't need to master every pattern today—you just need to recognize that it exists and know when it's worth adopting. That's exactly how experienced developers grow.
+
+
+
+
+

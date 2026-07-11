@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Fraunces:opsz,wght@9..144,400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        colors: {
+                            "primary-teal": "#123832",
+                            "accent-brass": "#B8863E",
+                            "off-white": "#F5F4EF",
+                            "ink-dark": "#1C2321",
+                            "muted-green": "#6B6F66",
+                            "muted-gray": "#8A8778",
+                            "border-soft": "#E5E2D5",
+                            "placeholder-gray": "#9A9890"
+                        },
+                        fontFamily: {
+                            sans: ["Inter", "sans-serif"],
+                            serif: ["Fraunces", "serif"],
+                        },
+                        transitionDuration: {
+                            'DEFAULT': '200ms',
+                        }
+                    },
+                },
+            }
+        } catch (_e) {}
+    </script>
+<style>
+        .transition-premium {
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        #login-wrapper.is-authenticated .door-left {
+            transform: translateX(-100%);
+        }
+        
+        #login-wrapper.is-authenticated .door-right {
+            transform: translateX(100%);
+        }
+
+        .input-focus-state:focus {
+            border-color: #123832 !important;
+            box-shadow: 0 0 0 1px rgba(18, 56, 50, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+            outline: none;
+        }
+
+        .btn-hover-state:hover {
+            background-color: #0d2a26;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(18, 56, 50, 0.15);
+        }
+
+        .engineering-grid {
+            opacity: 0.08;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-off-white text-ink-dark font-sans overflow-hidden">
+<!-- Background Dashboard (Revealed after login) -->
+<div class="fixed inset-0 z-0 bg-off-white overflow-hidden">
+<iframe class="w-full h-full border-none" srcdoc="{{DATA:SCREEN:SCREEN_2}}"></iframe>
+</div>
+<!-- Login Doors Wrapper -->
+<div class="relative z-50 flex h-screen w-full overflow-hidden transition-all duration-700 ease-in-out" id="login-wrapper">
+<!-- Left Panel: Branding (40%) -->
+<section class="door-left relative w-[40%] bg-primary-teal flex flex-col justify-between p-16 transition-premium duration-700 z-20">
+<!-- Texture Layer (Placeholder for ANIMATION_10) -->
+<div class="absolute inset-0 engineering-grid grid-container"></div>
+<!-- Top Branding -->
+<div class="relative z-10">
+<span class="text-accent-brass text-lg font-serif tracking-widest font-medium">சீர்மை</span>
+</div>
+<!-- Center Wordmark & Tagline -->
+<div class="relative z-10">
+<h1 class="font-serif text-7xl text-white mb-6 tracking-tight">Seermai</h1>
+<div class="h-px w-12 bg-accent-brass mb-8"></div>
+<h2 class="text-white text-xl font-medium tracking-tight mb-3">Workforce Management Platform</h2>
+<p class="text-muted-gray text-sm leading-relaxed max-w-sm">
+                Attendance, Leave, Payroll and Workforce Insights in one unified, enterprise-grade platform.
+            </p>
+</div>
+<!-- Footer -->
+<div class="relative z-10">
+<p class="text-muted-gray text-[11px] uppercase tracking-[0.2em] font-semibold">Internal Use Only</p>
+</div>
+</section>
+<!-- Right Panel: Auth (60%) -->
+<section class="door-right w-[60%] bg-off-white flex items-center justify-center p-12 transition-premium duration-700 z-10 shadow-[-20px_0_40px_rgba(0,0,0,0.05)]">
+<div class="w-full max-w-[420px]">
+<header class="mb-12">
+<h2 class="text-3xl font-serif text-ink-dark tracking-tight mb-3">Sign in to your account</h2>
+<p class="text-muted-green text-base">Enter your credentials to access Seermai.</p>
+</header>
+<form class="space-y-8" id="login-form" onsubmit="handleLogin(event)">
+<!-- Username Field -->
+<div class="space-y-2.5">
+<label class="text-xs font-semibold text-ink-dark uppercase tracking-wider ml-0.5" for="username">Username</label>
+<input class="w-full h-[52px] bg-white border border-border-soft rounded-lg px-4 text-base transition-premium placeholder:text-placeholder-gray input-focus-state" id="username" name="username" placeholder="Employee ID" required="" type="text"/>
+</div>
+<!-- Password Field -->
+<div class="space-y-2.5">
+<label class="text-xs font-semibold text-ink-dark uppercase tracking-wider ml-0.5" for="password">Password</label>
+<input class="w-full h-[52px] bg-white border border-border-soft rounded-lg px-4 text-base transition-premium placeholder:text-placeholder-gray input-focus-state" id="password" name="password" placeholder="Password" required="" type="password"/>
+</div>
+<!-- Options -->
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<input class="h-4 w-4 rounded border-border-soft text-primary-teal focus:ring-0 focus:ring-offset-0 cursor-pointer transition-premium" id="remember" type="checkbox"/>
+<label class="text-sm text-muted-green cursor-pointer select-none" for="remember">Remember me</label>
+</div>
+<a class="text-sm font-medium text-accent-brass hover:underline transition-premium" href="#">Forgot password?</a>
+</div>
+<!-- Submit Button -->
+<div class="pt-4">
+<button class="w-full bg-primary-teal text-white h-[52px] rounded-lg font-medium tracking-wide transition-premium btn-hover-state active:scale-[0.98] flex items-center justify-center" id="submit-btn" type="submit">
+                        Sign in
+                    </button>
+</div>
+</form>
+<footer class="mt-24 pt-10 border-t border-border-soft/60 text-center">
+<p class="text-muted-gray text-[10px] tracking-widest uppercase font-bold">
+                    Access restricted to authorized personnel
+                </p>
+</footer>
+</div>
+</section>
+</div>
+<script>
+    // Grid animation script from DataStore
+    function createGridBackground(container) {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 40;
+        canvas.width = size;
+        canvas.height = size;
+        
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.lineWidth = 0.5;
+        
+        // Draw grid
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(size, 0);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, size);
+        ctx.stroke();
+        
+        // Subtle cross at intersections
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+        ctx.beginPath();
+        ctx.moveTo(size-2, 0); ctx.lineTo(size, 0); ctx.lineTo(size, 2);
+        ctx.stroke();
+
+        container.style.backgroundImage = `url(${canvas.toDataURL()})`;
+        container.style.backgroundRepeat = 'repeat';
+    }
+
+    // Initialize grid
+    document.addEventListener('DOMContentLoaded', () => {
+        const container = document.querySelector('.grid-container');
+        if (container) createGridBackground(container);
+    });
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        const wrapper = document.getElementById('login-wrapper');
+        
+        // Visual feedback
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span>';
+        btn.style.opacity = '0.8';
+        
+        // Simulate authentication
+        setTimeout(() => {
+            wrapper.classList.add('is-authenticated');
+            
+            // Clean up DOM after transition
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+            }, 850);
+        }, 800);
+    }
+</script>
+</body></html>

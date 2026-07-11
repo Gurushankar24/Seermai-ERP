@@ -1,0 +1,111 @@
+<!-- Main Login Interface (Sliding Doors) -->
+<div class="login-container">
+  <!-- Left Panel: Branding (40%) -->
+  <section class="door-left">
+    <!-- Grid texture layer -->
+    <div class="engineering-grid-teal"></div>
+
+    <!-- Top Branding -->
+    <div class="branding-header">
+      <span class="tamil-logo">சீர்மை</span>
+    </div>
+
+    <!-- Center Wordmark & Description -->
+    <div class="branding-body">
+      <h1 class="brand-title">Seermai</h1>
+      <div class="brass-line"></div>
+      <h2 class="brand-subtitle">Workforce Management Platform</h2>
+      <p class="brand-description">
+        Attendance, Leave, Payroll and Workforce Insights in one unified, enterprise-grade portal.
+      </p>
+    </div>
+
+    <!-- Footer Security Notice -->
+    <div class="branding-footer">
+      <p class="footer-text">Internal Use Only</p>
+    </div>
+  </section>
+
+  <!-- Right Panel: Auth Form (60%) -->
+  <section class="door-right">
+    <!-- Grid texture layer -->
+    <div class="engineering-grid-paper"></div>
+
+    <div class="auth-wrapper">
+      <header class="auth-header">
+        <h2 class="auth-title">Sign in to your account</h2>
+        <p class="auth-subtitle">Enter your credentials to access Seermai.</p>
+      </header>
+
+      <!-- Login Form -->
+      <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+        <!-- Username -->
+        <div class="form-group">
+          <label class="form-label" for="username"> Username </label>
+
+          <input
+            class="form-input"
+            id="username"
+            type="text"
+            placeholder="Employee ID"
+            formControlName="username"
+          />
+
+          @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+            <small class="error"> Username is required </small>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password"> Password </label>
+
+          <input
+            class="form-input"
+            id="password"
+            type="password"
+            placeholder="Password"
+            formControlName="password"
+          />
+
+          @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+            <small class="error"> Password is required </small>
+          }
+        </div>
+
+        <!-- Remember Me -->
+
+        <div class="form-options">
+          <label class="checkbox-container">
+            <input
+              class="checkbox-input"
+              type="checkbox"
+              formControlName="remember"
+            />
+
+            <span class="checkbox-label"> Remember me </span>
+          </label>
+
+          <a class="forgot-link" href="#" (click)="$event.preventDefault()"> Forgot password? </a>
+        </div>
+
+        <!-- Submit -->
+
+        <div class="form-actions">
+          <button class="submit-btn" type="submit" [disabled]="isLoading">
+            @if (isLoading) {
+              <div class="spinner"></div>
+            } @else {
+              Sign in
+            }
+          </button>
+        </div>
+      </form>
+
+      <!-- Footer Disclaimer -->
+      <footer class="auth-footer">
+        <p class="restriction-text">Access restricted to authorized personnel</p>
+      </footer>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,40 @@
+<div class="toast-container">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div 
+      class="toast-card" 
+      [ngClass]="'toast-' + toast.type" 
+      (click)="toastService.remove(toast.id)"
+    >
+      <!-- Left side border & icon indicators -->
+      <div class="toast-icon-wrapper">
+        @switch (toast.type) {
+          @case ('success') {
+            <span class="material-symbols-outlined icon-success">check_circle</span>
+          }
+          @case ('error') {
+            <span class="material-symbols-outlined icon-error">error</span>
+          }
+          @case ('warning') {
+            <span class="material-symbols-outlined icon-warning">warning</span>
+          }
+          @default {
+            <span class="material-symbols-outlined icon-info">info</span>
+          }
+        }
+      </div>
+
+      <!-- Toast Text content -->
+      <div class="toast-content">
+        @if (toast.title) {
+          <h4 class="toast-title">{{ toast.title }}</h4>
+        }
+        <p class="toast-message">{{ toast.message }}</p>
+      </div>
+
+      <!-- Close button -->
+      <button class="toast-close-btn" aria-label="Close message">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+  }
+</div>

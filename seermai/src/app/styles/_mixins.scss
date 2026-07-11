@@ -1,0 +1,18 @@
+@use './variables' as *;
+
+@mixin flex-center {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+@mixin card {
+  background:$surface;
+  border:1px solid $hairline;
+  border-radius:$radius-md;
+  box-shadow:$shadow-sm;
+}
+
+@mixin transition {
+  transition:.25s ease;
+}
