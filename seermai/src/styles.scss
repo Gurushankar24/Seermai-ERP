@@ -1,12 +1,17 @@
-/* Global design system tokens */
+@use './app/styles/variables' as *;
+@use './app/styles/mixins' as *;
+@use './app/styles/buttons' as *;
+@use './app/styles/animations' as *;
+
+/* Global design system tokens (CSS Custom Properties) */
 :root {
-  --primary-teal: #123832;
-  --accent-brass: #B8863E;
-  --off-white: #F5F4EF;
-  --ink-dark: #1C2321;
-  --muted-green: #6B6F66;
-  --muted-gray: #8A8778;
-  --border-soft: #E5E2D5;
+  --primary-teal: #{$ink-teal};
+  --accent-brass: #{$brass};
+  --off-white: #{$paper};
+  --ink-dark: #{$ink};
+  --muted-green: #{$muted};
+  --muted-gray: #{$muted-light};
+  --border-soft: #{$hairline};
   --placeholder-gray: #9A9890;
   
   --font-sans: 'Inter', sans-serif;

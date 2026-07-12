@@ -1,4 +1,4 @@
-@import '../../../variables.scss';
+@use '../../styles/variables' as *;
 
 // Self-contained demo container styling
 .demo-container {
@@ -8,9 +8,9 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: $off-white;
+  background-color: $paper;
   padding: 2rem;
-  font-family: $font-sans;
+  font-family: $font-body;
   position: relative;
   
   // Custom Engineering Paper Grid Pattern for the demo background
@@ -22,7 +22,7 @@
 
 .demo-card {
   background-color: #ffffff;
-  border: 1px solid $border-soft;
+  border: 1px solid $hairline;
   border-radius: $radius-md; // 12px (0.75rem)
   padding: 2.5rem;
   width: 100%;
@@ -33,16 +33,16 @@
 }
 
 .demo-title {
-  font-family: $font-serif;
+  font-family: $font-heading;
   font-size: 1.75rem;
-  color: $primary-teal;
+  color: $ink-teal;
   margin-bottom: 0.5rem;
   text-align: center;
   letter-spacing: -0.01em;
 }
 
 .demo-subtitle {
-  color: $muted-green;
+  color: $muted;
   font-size: 0.875rem;
   text-align: center;
   margin-bottom: 2rem;
@@ -58,117 +58,10 @@
 .section-label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: $muted-gray;
+  color: $muted-light;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   border-bottom: 1px solid rgba(229, 226, 213, 0.6);
   padding-bottom: 0.5rem;
   margin-bottom: 0.5rem;
-}
-
-/* Reusable Button Classes defined locally in SCSS */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: $font-sans;
-  font-weight: 500;
-  border-radius: $radius-default; // 8px (0.5rem)
-  cursor: pointer;
-  transition: $transition-premium;
-  text-decoration: none;
-  border: 1px solid transparent;
-  outline: none;
-  white-space: nowrap;
-  width: 100%;
-  height: 52px;
-  font-size: 0.9375rem;
-  letter-spacing: 0.02em;
-}
-
-/* Primary Button: Solid Deep Ink Teal */
-.btn-primary {
-  background-color: $primary-teal;
-  color: #ffffff;
-
-  &:hover:not(:disabled) {
-    background-color: #0d2a26;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(18, 56, 50, 0.15);
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-}
-
-/* Secondary Button: Clean Outline Paper */
-.btn-secondary {
-  background-color: #ffffff;
-  border-color: $border-soft;
-  color: $primary-teal;
-
-  &:hover:not(:disabled) {
-    background-color: $off-white;
-    border-color: $primary-teal;
-    transform: translateY(-1px);
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-}
-
-/* Accent Button: Solid Warm Brass Gold */
-.btn-accent {
-  background-color: $accent-brass;
-  color: #ffffff;
-
-  &:hover:not(:disabled) {
-    background-color: #9e7030;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(184, 134, 62, 0.15);
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-}
-
-/* Disabled State */
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Loading & Success States styles */
-.spinner {
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  border-top-color: #ffffff;
-  animation: spin 800ms linear infinite;
-  margin-right: 8px;
-}
-
-.success-icon {
-  margin-right: 8px;
-  font-weight: bold;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.row-actions {
-  display: flex;
-  gap: 1rem;
-  
-  .btn {
-    flex: 1;
-    width: auto;
-  }
 }

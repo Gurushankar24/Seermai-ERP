@@ -1,10 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { ToastService } from '../../shared/ui/toast/toast.service';
-import { Toast } from '../../shared/ui/toast/toast';
 
 @Component({
   selector: 'app-button-demo',
-  imports: [Toast], // Import the Toast component locally so we can place it in our HTML template
+  imports: [], 
   templateUrl: './button-demo.html',
   styleUrl: './button-demo.scss',
 })

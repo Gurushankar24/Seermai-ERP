@@ -50,6 +50,14 @@ design cards , no user messages in shared way
 scss use 
 
 think if the item or service id for throught out the app 
+in login need to add the animation that opens up sideways and shi
+put toastr service in a folder 
+create unique spinner 
+create card and nothing to show message
+
+so we need to use the variable_scss we need to import that in the compnent?
+what is the use of misin and animation scss 
+
 
 
 chat gpt response

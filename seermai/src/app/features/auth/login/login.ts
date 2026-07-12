@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthServices } from '../../../core/services/auth.services';
 import { Router } from '@angular/router';
-import { Dashboard } from '../dashboard/dashboard';
+import { ToastService } from '../../../shared/ui/toast/toast.service';
 
 @Component({
   selector: 'app-login',
@@ -14,9 +14,11 @@ import { Dashboard } from '../dashboard/dashboard';
 export class Login {
   private authService = inject(AuthServices);
   private fb = inject(FormBuilder);
-  private router = inject(Router)
+  private router = inject(Router);
+  private toastService = inject(ToastService);
 
   isLoading = false;
+  isAuthenticated = false;
 
   loginForm = this.fb.group({
     username: ['', Validators.required],
@@ -30,25 +32,42 @@ export class Login {
       return;
     }
     this.isLoading = true;
-    //console.log(this.loginForm.value);
-    // Fake API delay
-    const isLoggedIn = this.authService.login({
-      username: this.loginForm.get('username')?.value || '',
-      password: this.loginForm.get('password')?.value || '',
-      remember: this.loginForm.get('remember')?.value || false,
-    });
-    if(isLoggedIn){
-      this.isLoading = false
-      this.authService.saveUser(isLoggedIn, "UserInfo")
-      this.navigateDashBoard();
-    }
-    else{
-      this.isLoading =false
-      //need to create a toastr message to notify that the user credential is wrong
-    }
+
+    // Simulate standard/premium credentials verification delay
+    setTimeout(() => {
+      const isLoggedIn = this.authService.login({
+        username: this.loginForm.get('username')?.value || '',
+        password: this.loginForm.get('password')?.value || '',
+        remember: this.loginForm.get('remember')?.value || false,
+      });
+
+      if (isLoggedIn) {
+        this.isLoading = false;
+        this.authService.saveUser(isLoggedIn, 'UserInfo');
+        this.isAuthenticated = true; // Triggers the door slide CSS transition
+
+        this.toastService.show(
+          `Welcome back, ${isLoggedIn.username}. Session established.`,
+          'success',
+          'Login Successful'
+        );
+
+        // Wait 850ms for the sliding doors animation to complete before route navigation
+        setTimeout(() => {
+          this.navigateDashBoard();
+        }, 850);
+      } else {
+        this.isLoading = false;
+        this.toastService.show(
+          'Invalid username or password. Please try again.',
+          'error',
+          'Authentication Failed'
+        );
+      }
+    }, 600);
   }
 
-   navigateDashBoard(){
-    this.router.navigate(['/dashboard'])
-   }
+  navigateDashBoard() {
+    this.router.navigate(['/dashboard']);
+  }
 }
