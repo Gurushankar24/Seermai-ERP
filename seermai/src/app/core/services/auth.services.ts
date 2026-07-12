@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { LoginModel, UserModel } from './auth.serviceModel';
 
 @Injectable({
@@ -19,12 +19,13 @@ export class AuthServices {
       role: 'employee',
     },
   ];
+  currentUser = signal<string>("")
 
   login(val: LoginModel): UserModel | undefined {
     const user = this.users.find((u) => u.username === val.username && u.password === val.password);
     console.log(user)
     if (!user) return undefined;
-
+    this.currentUser.set(user.role)
     return {
       id: user.id,
       username: user.username,

@@ -70,7 +70,7 @@ This is exactly why juniors think
 
 and then after one login page they're like
 
-> "What the fuck is an interceptor? What's a BehaviorSubject? Why does this need a service?"
+> "What the fuck is an interceptor?  What's a BehaviorSubject? Why does this need a service?"
 
 You're not stupid. **ERPs are genuinely hard** because they touch almost every Angular concept.
 

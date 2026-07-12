@@ -3,30 +3,6 @@
 @use './app/styles/buttons' as *;
 @use './app/styles/animations' as *;
 
-/* Global design system tokens (CSS Custom Properties) */
-:root {
-  --primary-teal: #{$ink-teal};
-  --accent-brass: #{$brass};
-  --off-white: #{$paper};
-  --ink-dark: #{$ink};
-  --muted-green: #{$muted};
-  --muted-gray: #{$muted-light};
-  --border-soft: #{$hairline};
-  --placeholder-gray: #9A9890;
-  
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Fraunces', serif;
-  
-  --radius-sm: 0.25rem;
-  --radius-default: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-full: 9999px;
-  
-  --transition-premium: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -34,8 +10,8 @@
 }
 
 body {
-  background-color: var(--off-white);
-  color: var(--ink-dark);
-  font-family: var(--font-sans);
+  background-color: $paper;
+  color: $ink;
+  font-family: $font-body;
   overflow-x: hidden;
 }

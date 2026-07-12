@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { Login } from './features/auth/login/login';
-import { Dashboard } from './features/auth/dashboard/dashboard';
+import { Login } from './features/login/login';
+import { Dashboard } from './features/dashboard/dashboard';
 import { ButtonDemo } from './features/button-demo/button-demo';
 
 export const routes: Routes = [

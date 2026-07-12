@@ -1,5 +1,5 @@
-@use '../../../styles/variables' as *;
-@use '../../../styles/mixins' as *;
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
 
 .login-container {
   position: relative;
@@ -30,7 +30,7 @@
 .door-left {
   position: relative;
   width: 40%;
-  background-color: var(--primary-teal);
+  background-color: $ink-teal;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -54,8 +54,8 @@
     z-index: 10;
 
     .tamil-logo {
-      color: var(--accent-brass);
-      font-family: var(--font-serif);
+      color: $brass;
+      font-family: $font-heading;
       font-size: 1.25rem;
       font-weight: 500;
       letter-spacing: 0.15em;
@@ -67,7 +67,7 @@
     z-index: 10;
 
     .brand-title {
-      font-family: var(--font-serif);
+      font-family: $font-heading;
       font-size: 4.5rem;
       font-weight: 600;
       color: #ffffff;
@@ -79,7 +79,7 @@
     .brass-line {
       height: 1px;
       width: 3rem;
-      background-color: var(--accent-brass);
+      background-color: $brass;
       margin-bottom: 2rem;
     }
 
@@ -92,7 +92,7 @@
     }
 
     .brand-description {
-      color: var(--muted-gray);
+      color: $muted-light;
       font-size: 0.875rem;
       line-height: 1.6;
       max-width: 24rem;
@@ -104,7 +104,7 @@
     z-index: 10;
 
     .footer-text {
-      color: var(--muted-gray);
+      color: $muted-light;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.2em;
@@ -117,7 +117,7 @@
 .door-right {
   position: relative;
   width: 60%;
-  background-color: var(--off-white);
+  background-color: $paper;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,16 +149,16 @@
     margin-bottom: 3rem;
 
     .auth-title {
-      font-family: var(--font-serif);
+      font-family: $font-heading;
       font-size: 1.875rem;
       font-weight: 600;
-      color: var(--ink-dark);
+      color: $ink;
       margin-bottom: 0.75rem;
       letter-spacing: -0.01em;
     }
 
     .auth-subtitle {
-      color: var(--muted-green);
+      color: $muted;
       font-size: 1rem;
     }
   }
@@ -172,7 +172,7 @@
     .form-label {
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--ink-dark);
+      color: $ink;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       margin-left: 0.125rem;
@@ -182,20 +182,20 @@
       width: 100%;
       height: 52px;
       background-color: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-default);
+      border: 1px solid $hairline;
+      border-radius: $radius-sm;
       padding: 0 1rem;
       font-size: 1rem;
-      color: var(--ink-dark);
-      font-family: var(--font-sans);
-      transition: var(--transition-premium);
+      color: $ink;
+      font-family: $font-body;
+      transition: $transition-premium;
 
       &::placeholder {
-        color: var(--placeholder-gray);
+        color: $placeholder-gray;
       }
 
       &:focus {
-        border-color: var(--primary-teal);
+        border-color: $ink-teal;
         box-shadow: 0 0 0 2px rgba(18, 56, 50, 0.1);
         outline: none;
       }
@@ -225,23 +225,23 @@
         height: 16px;
         width: 16px;
         border-radius: 4px;
-        border: 1px solid var(--border-soft);
-        accent-color: var(--primary-teal);
+        border: 1px solid $hairline;
+        accent-color: $ink-teal;
         cursor: pointer;
       }
 
       .checkbox-label {
         font-size: 0.875rem;
-        color: var(--muted-green);
+        color: $muted;
       }
     }
 
     .forgot-link {
       font-size: 0.875rem;
       font-weight: 500;
-      color: var(--accent-brass);
+      color: $brass;
       text-decoration: none;
-      transition: var(--transition-premium);
+      transition: $transition-premium;
 
       &:hover {
         text-decoration: underline;
@@ -252,10 +252,10 @@
   .submit-btn {
     width: 100%;
     height: 52px;
-    background-color: var(--primary-teal);
+    background-color: $ink-teal;
     color: #ffffff;
     border: none;
-    border-radius: var(--radius-default);
+    border-radius: $radius-sm;
     font-size: 1rem;
     font-weight: 500;
     letter-spacing: 0.05em;
@@ -263,7 +263,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: var(--transition-premium);
+    transition: $transition-premium;
 
     &:hover:not(:disabled) {
       background-color: #0d2a26;
@@ -288,7 +288,7 @@
     text-align: center;
 
     .restriction-text {
-      color: var(--muted-gray);
+      color: $muted-light;
       font-size: 10px;
       letter-spacing: 0.15em;
       text-transform: uppercase;

@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AuthServices } from '../../../core/services/auth.services';
+import { AuthServices } from '../../core/services/auth.services';
 import { Router } from '@angular/router';
-import { ToastService } from '../../../shared/ui/toast/toast.service';
+import { ToastService } from '../../shared/ui/toast/toast.service';
 
 @Component({
   selector: 'app-login',
