@@ -1,1 +1,11 @@
-<p>dashboard works!</p>
+@if (role() === 'manager') {
+  <app-manager-dashboard />
+}
+
+@if (role() === 'employee') {
+  <app-employee-dashboard />
+}
+
+@if (role() === 'supervisor') {
+  <app-supervisor-dashboard />
+}

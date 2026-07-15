@@ -1,5 +1,6 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { LoginModel, UserModel } from './auth.serviceModel';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
@@ -19,13 +20,19 @@ export class AuthServices {
       role: 'employee',
     },
   ];
-  currentUser = signal<string>("")
+  currentUser = signal<UserModel | null>(null);
+  private router = inject(Router);
+
+  constructor() {
+    this.loadUser();
+  }
 
   login(val: LoginModel): UserModel | undefined {
     const user = this.users.find((u) => u.username === val.username && u.password === val.password);
-    console.log(user)
+    console.log(user);
     if (!user) return undefined;
-    this.currentUser.set(user.role)
+    this.currentUser.set(user);
+    this.saveUser(user, 'currentUser');
     return {
       id: user.id,
       username: user.username,
@@ -35,5 +42,17 @@ export class AuthServices {
 
   saveUser(val: UserModel, key: string) {
     localStorage.setItem(`${key}`, JSON.stringify(val));
+  }
+
+  logOut() {
+    this.currentUser.set(null);
+    this.router.navigate(['/login']);
+  }
+
+  private loadUser() {
+    const saved = localStorage.getItem('currentUser');
+    if (saved) {
+      this.currentUser.set(JSON.parse(saved));
+    }
   }
 }
