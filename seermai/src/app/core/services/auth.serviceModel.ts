@@ -8,5 +8,6 @@ export interface UserModel {
   id: number;
   username: string;
   password?: string;
-  role: string;
+  role: 'manager' | 'employee' | 'supervisor';
+  employeeId: number;
 }
