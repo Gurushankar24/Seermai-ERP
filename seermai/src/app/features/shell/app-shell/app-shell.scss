@@ -1,0 +1,103 @@
+@use '../../../styles/variables' as *;
+
+.shell {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: $ink-teal;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+
+  &__logo {
+    font-family: $font-heading;
+    font-size: 22px;
+    color: $paper;
+    padding: 0 24px 24px;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__link {
+    font-family: $font-body;
+    color: rgba($paper, 0.75);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-left: 3px solid transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: rgba($paper, 0.06);
+      color: $paper;
+    }
+
+    &.active {
+      color: $paper;
+      border-left-color: $brass;
+      background: rgba($paper, 0.04);
+    }
+  }
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 32px;
+  background: $surface;
+  border-bottom: 1px solid $hairline;
+
+  &__user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: $font-body;
+  }
+
+  &__username {
+    font-size: 14px;
+    color: $ink;
+  }
+
+  &__role {
+    font-size: 12px;
+    color: $muted;
+    text-transform: capitalize;
+  }
+
+  &__logout {
+    background: none;
+    border: none;
+    color: $brass;
+    font-family: $font-body;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 6px 10px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  background: $paper;
+  padding: 32px;
+}

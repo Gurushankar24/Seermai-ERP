@@ -1,0 +1,27 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar__logo">Seermai</div>
+
+ <nav class="sidebar__nav">
+  @for (item of visibleNavItems(); track item.path) {
+    <a [routerLink]="item.path" routerLinkActive="active" class="sidebar__link">{{ item.label }}</a>
+  }
+</nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__user">
+        @if (currentUser(); as user) {
+          <span class="topbar__username">{{ user.username }}</span>
+          <span class="topbar__role">{{ user.role }}</span>
+        }
+      </div>
+      <button class="topbar__logout" (click)="logout()">Logout</button>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
