@@ -1,0 +1,13 @@
+<div class="department-page">
+  <h2>Departments</h2>
+
+  <div class="department-grid">
+    @for (dept of departments(); track dept.id) {
+      <div class="department-card">
+        <h3>{{ dept.name }}</h3>
+        <p class="code">{{ dept.code }}</p>
+        <p class="status">{{ dept.active ? 'Active' : 'Inactive' }}</p>
+      </div>
+    }
+  </div>
+</div>
