@@ -10,6 +10,12 @@ import { DepartmentServices } from '../../core/services/department.services';
 })
 export class Deparment {
   private departmentService = inject(DepartmentServices);
-
   departments = this.departmentService.getAll();
+  isFormLoad : boolean = false
+  addDepartment(){
+   this.isFormLoad = true
+  }
+  toBack(){
+    this.isFormLoad = false
+  }
 }

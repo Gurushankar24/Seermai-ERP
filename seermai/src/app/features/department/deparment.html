@@ -1,7 +1,9 @@
 <div class="department-page">
   <h2>Departments</h2>
-
-  <div class="department-grid">
+  
+  @if (!isFormLoad) {
+    <button (click)="addDepartment()">Add department</button>
+     <div class="department-grid">
     @for (dept of departments(); track dept.id) {
       <div class="department-card">
         <h3>{{ dept.name }}</h3>
@@ -10,4 +12,25 @@
       </div>
     }
   </div>
+  }
+  @else{
+     <button (click)="toBack()">Back</button>
+
+     <form action="" [formGroup]="departmentForm">
+      <label> Name</label>
+      <input type="text" formControlName="name">
+
+      <label for="">Code</label>
+      <input type="text" formControlName="code">
+
+      <label for="">Department Head</label>
+      <select formControlName="deptHead">
+          
+      </select>
+
+      <label for="">Active</label>
+      <input type="radio" formControlName="status">
+     </form>
+  }
+ 
 </div>

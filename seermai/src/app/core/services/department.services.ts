@@ -4,7 +4,7 @@ import { Department } from './department.serviceModel';
 @Injectable({
   providedIn: 'root',
 })
-export class DepartmentServices {
+export class  DepartmentServices {
   private departments = signal<Department[]>([
     { id: 1, name: 'Engineering', code: 'ENG', headEmployeeId: 1, active: true },
     { id: 2, name: 'Finance', code: 'FIN', headEmployeeId: null, active: true },
